@@ -1,0 +1,364 @@
+body {
+    background-color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    padding: 0; /* Remove padding */
+    display: flex;
+    flex-direction: row;
+    margin: 0; /* Also remove the default margin for the body */
+    overflow: hidden;
+}
+
+button {
+    width: 5rem;
+    height: 2rem;
+    border: none;
+    border-radius: 15px;
+}
+
+button:hover {
+    transform: scale(1.1);
+    transition: 0.2s;
+}
+
+input {
+    border: none;
+    padding: 5px;
+    border-radius: 2px;
+}
+
+textarea {
+    border: none;
+    padding: 5px;
+    border-radius: 2px;
+    resize: none;
+    overflow: auto;
+}
+
+.left-wrapper {
+    width: 70%;
+    background-color: white;
+}
+
+.right-wrapper {
+    width: 30%;
+    height: 90%;
+    background-color: #0B002D;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.top_container {
+    position: relative; /* Required for positioning the pseudo-element */
+    background-color: #d9d9d9;
+    height: 230px;
+}
+
+.top_container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 10px; /* Simulates the border thickness */
+    background: linear-gradient(45deg, #4B0082, #0B002D);
+}
+
+.bottom_container {
+    height: 80%;
+}
+
+.pic-container {
+    margin-top: 20px;
+    width: 200px;  /* The width of the container */
+    height: 250px; /* The height of the container */
+    background-color: #d9d9d9;
+    border-radius: 20px;
+    display: flex;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Ensure any overflow from the image is hidden */
+}
+.pic-container img {
+    width: 100%; /* Scale the image to fit the width of the container */
+    height: 100%; /* Scale the image to fit the height of the container */
+    border-radius: 10px;
+    object-fit: cover; /* Ensure the image covers the container area without distortion */
+}
+
+.details-container {
+    background-color: #d9d9d9;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px;
+    border-radius: 20px;
+    margin: 10px;
+}
+
+.detail-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+.details-container > * {
+    width: 300px;
+}
+
+.details-container textarea {
+    height: 200px;
+}
+
+.gallery-cell {
+    width: 100px;
+    height: 150px;
+    background: #f8f8f8;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 10px;
+    margin: 0px 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.gallery-cell img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+}
+
+.gallery-cell:hover {
+    transform: scale(1.4); /* Slightly enlarge the cell on hover */
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.9); /* Enhance shadow on hover */
+    z-index: 10; /* Ensures hover effect doesn't interfere with neighboring cells */
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+
+.action-buttons button {
+    width: 17%;
+    border-radius: 2px;
+    box-shadow: 1px 1px 1px #0B002D; /* Correct box-shadow syntax */
+}
+
+.search-bar {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-bar input {
+    border-radius: 3px;
+    width: 800px;
+    border: 3px solid #0B002D;
+}
+
+.borrow-btn {
+    background-color: #0B002D;
+    color: white;
+}
+
+/* Orders Table Styling */
+.orders-table {
+    max-width: 1200px;
+    margin: 20px auto;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    font-size: smaller;
+}
+
+.orders-table table {
+    width: 100%;
+    margin: 0px;
+    border-collapse: collapse;
+}
+
+.orders-table thead th {
+    background: #0B002D;
+    color: white;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    border-bottom: 3px solid #0B002D;
+    cursor: pointer; /* Indicates that the header cell is interactive */
+    position: relative;
+}
+
+/* Add hover effect with indicators on header */
+.orders-table thead th:hover::after {
+    content: '↓'; /* Default downward arrow indicator */
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #fff;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Toggle indicator visibility when column is sorted */
+.orders-table thead th.sorted-asc::after {
+    content: '↑'; /* Ascending arrow */
+    opacity: 1;
+}
+
+.orders-table thead th.sorted-desc::after {
+    content: '↓'; /* Descending arrow */
+    opacity: 1;
+}
+
+/* Hide indicator when not hovering */
+.orders-table thead th::after {
+    content: '';
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Scrollable tbody */
+.orders-table tbody {
+    display: block;
+    max-height: 300px; /* Adjust height as needed */
+    overflow-y: auto;
+}
+
+.orders-table tbody tr {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Row Styling */
+.orders-table tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.orders-table tbody tr:nth-child(even) {
+    background-color: #ececec;
+}
+
+/* Row Hover Effect */
+.orders-table tbody tr:hover {
+    background-color: #4B0082;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Table Header & Body Alignment */
+.orders-table thead,
+.orders-table tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.orders-table th,
+.orders-table td {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+
+
+.action-btn {
+    background: #4B0082;
+    color: white;
+    border: none;
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #0B002D;
+}
+
+p {
+    margin-top: -20px;
+    line-height: 1.5;
+}
+
+.details span {
+    background-color: #0B002D;
+    margin: 0px;
+    color: white;
+    padding: 5px;
+}
+
+.details {
+    display: flex;
+}
+
+.details input {
+    width: 320px;
+}
+#Book-details-dialog {
+    background-color: #d9d9d9;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.6); /* Darker shadow with more spread */
+    padding: 30px;
+    padding-top: 50px;
+}
+
+#Book-details-dialog main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.selected {
+    background-color: #0B002D !important;
+    color: white !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.arrow-btn {
+    display: flex;
+    justify-content: center;  /* Center horizontally */
+    align-items: center;      /* Center vertically */
+    width: 4rem;              /* Adjust width as needed */
+    height: 2rem;             /* Adjust height as needed */    
+    background-color: #0B002D; /* Example background color */
+    color: white;             /* Set text color */
+    border: none;             /* Remove default border */
+    cursor: pointer;
+    padding: 0;               /* Remove default padding */
+}
+
+.arrow-btn span {
+    margin-top: -5px;
+    font-size: 2rem;         /* Adjust size of the arrow */
+}
+
+.search-bar-container{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.borrow-btn{
+    margin-top: 20px;
+}

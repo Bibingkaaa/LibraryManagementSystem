@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="scroll.css">    
+    <title>Library Management System</title>
+</head>
+<body>
+    <div class="left-wrapper">
+        <section class="top_container">
+        
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flickity/2.3.0/flickity.min.css">
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/flickity/2.3.0/flickity.pkgd.min.js"></script>
+            <div class="gallery" data-flickity='{ "wrapAround": true, "autoPlay": 3000, "cellAlign": "center", "contain": true }' >
+                <button class="gallery-cell" data-title="1984"></button>
+                    <button class="gallery-cell" data-title="Jane Eyre"></button>
+                    <button class="gallery-cell" data-title="The Hobbit"></button>
+                    <button class="gallery-cell" data-title="The Great Gatsby"></button>
+                    <button class="gallery-cell" data-title="Wuthering Heights"></button>
+                    <button class="gallery-cell" data-title="Brave New World"></button>
+                    <button class="gallery-cell" data-title="The Two Towers"></button>
+                    <button class="gallery-cell" data-title="Moby-Dick"></button>
+                    <button class="gallery-cell" data-title="Dracula"></button>
+                    <button class="gallery-cell" data-title="The Picture of Dorian Gray"></button>
+                    <button class="gallery-cell" data-title="Harry Potter and the Philosopher's Stone"></button>
+                    <button class="gallery-cell" data-title="Frankenstein"></button>
+                    <button class="gallery-cell" data-title="The Catcher in the Rye"></button>
+            </div>
+            <script src="bookloader.js"></script>
+
+        </section>
+        <section class="bottom_container">
+            <div class="action-buttons">
+                <button id="add-book-btn" onclick="showAddDialog('Book-details-dialog')">Add Book</button>
+                <button id="edit-book-btn" onclick="showEditDialog('Book-details-dialog')">Edit Book</button>
+                <button id="remove-book-btn">Remove Book</button>
+                <button id="return-book-btn">Return Book</button>
+                <button id="borrow-book-btn">Borrow Book</button>
+            </div>
+
+            <div class="search-bar-container">
+                 <form action="" class="search-bar">
+                <input type="search" name="search" pattern=".*\S.*" placeholder="Search" required>
+               
+            </form>
+
+            <button class="borrow-btn">
+                <span>Borrowed</span>
+            </button>
+            </div>
+           
+
+            <section class="orders-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-column="bookId" data-order="asc">Book ID</th>
+                            <th data-column="title" data-order="asc">Title</th>
+                            <th data-column="genre" data-order="asc">Genre</th>
+                            <th data-column="Publisher" data-order="asc">Publisher</th>
+                            <th data-column="author" data-order="asc">Author</th>
+                            <th data-column="status" data-order="asc">Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Rows will be populated dynamically -->
+                    </tbody>
+                </table>
+                <script src="tablePopulator.js"></script>
+                <script src="tableSort.js"></script>
+            </section>
+
+            <p>Made by <strong>Fernandez and Reyes</strong></p>
+     
+    </div>
+
+    <div class="right-wrapper">
+        <div class="pic-container">
+            
+        </div>
+    
+        <div class="details-container">
+            <Label class="details">
+                <span>ID</span>
+                <input type="text" name="ID" readonly>
+            </Label>
+        
+            <Label class="details">
+                <span>Title</span>
+                <input type="text" name="Title" readonly>
+            </Label>
+        
+            <Label class="details">
+                <span>Author</span>
+                <input type="text" name="Author" readonly>
+            </Label>
+        
+            <Label class="details">
+                <span>Genre</span>
+                <input type="text" name="Genre" readonly>
+            </Label>
+        
+            <Label class="details">
+                <span>Publisher</span>
+                <input type="text" name="Publisher" readonly>
+            </Label>
+        
+            <Label class="details">
+                <span>Publication Date</span>
+                <input type="text" name="Publish_Date" readonly>
+            </Label>
+        
+            <Label class="details">
+                <span>Language</span>
+                <input type="text" name="Language" readonly>
+            </Label>
+        
+            <Label class="details">
+                <span>Number of Pages</span>
+                <input type="text" name="Number_of_Pages">
+            </Label>
+        
+            <Label class="details">
+                <span>Edition</span>
+                <input type="text" name="Edition" readonly>
+            </Label>
+        </div>
+    
+    </div>
+    
+    
+
+<script src="fetchBookCover.js"></script>
+<script src="DIALOG.js"></script>
+<script src="select.js"></script>
+
+<dialog id="Book-details-dialog">
+    <main>
+        <Label class="details">
+            <span>Book Cover Path</span>
+            <input type="text" name="bookCoverPath" placeholder="Enter Image URL" required>
+        </Label>
+
+        <Label class="details">
+            <span>Title</span>
+            <input type="text" name="Title" required>
+        </Label>
+
+        <Label class="details">
+            <span>Author</span>
+            <input type="text" name="Author" required>
+        </Label>
+       
+        <Label class="details">
+            <span>Genre</span>
+            <select name="Genre" required>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-fiction">Non-fiction</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Science Fiction">Science Fiction</option>
+                <option value="Biography">Biography</option>
+                <option value="Historical">Historical</option>
+                <option value="Romance">Romance</option>
+                <option value="Horror">Horror</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Young Adult">Young Adult</option>
+                <option value="Children">Children</option>
+                <option value="Poetry">Poetry</option>
+                <option value="Self-help">Self-help</option>
+                <option value="Cookbook">Cookbook</option>
+                <option value="Art">Art</option>
+                <option value="Health">Health</option>
+            </select>
+        </Label>
+
+        <Label class="details">
+            <span>Publisher</span>
+            <input type="text" name="Publisher" required>
+        </Label>
+
+        <Label class="details">
+            <span>Publication Date</span>
+            <input type="date" name="PublicationDate"required>
+        </Label>
+
+        <Label class="details">
+            <span>Language</span>
+            <select name="Language" required>
+                <option value="English">English</option>
+                <option value="Spanish">Spanish</option>
+                <option value="French">French</option>
+                <option value="German">German</option>
+                <option value="Chinese (Mandarin)">Chinese (Mandarin)</option>
+                <option value="Arabic">Arabic</option>
+                <option value="Italian">Italian</option>
+                <option value="Portuguese">Portuguese</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Russian">Russian</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Korean">Korean</option>
+                <option value="Dutch">Dutch</option>
+                <option value="Turkish">Turkish</option>
+                <option value="Swedish">Swedish</option>
+                <option value="Greek">Greek</option>
+                <option value="Polish">Polish</option>
+                <option value="Hebrew">Hebrew</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Tamil">Tamil</option>
+            </select>
+        </Label>
+
+        <Label class="details">
+            <span>Number of Pages</span>
+            <input type="number" name="NumPages"required>
+        </Label>
+
+        <Label class="details">
+            <span>Edition</span>
+            <select name="Edition" required>
+                <option>First Edition</option>
+                <option>Revised Edition</option>
+                <option>Paperback and Hardcover Edition</option>
+                <option>Special Edition</option>
+                <option>International Edition</option>
+                <option>Digital Editions</option>
+                <option>Print-on-Demand Edition</option>
+            </select>
+        </Label>
+        
+        <div class="dialog-actions">
+            <button class="close-dialog">Back</button>
+            <button type="button">Confirm</button>
+        </div>
+    </main>
+    
+</dialog>
+</body>
+</html>

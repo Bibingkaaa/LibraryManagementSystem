@@ -1,0 +1,40 @@
+
+/* Scrollbar styling for Webkit browsers (Chrome, Edge, Safari) */
+body::-webkit-scrollbar {
+    width: 6px; /* Width of the scrollbar */
+    height: 6px; /* Height of the scrollbar (optional for horizontal scrolling) */
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: #d9d9d9; /* Scrollbar thumb color */
+    border-radius: 10px; /* Rounded corners */
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background-color: #333366; /* Darker color on hover */
+}
+
+body::-webkit-scrollbar-track {
+    background-color: #f5f5f5; /* Scrollbar track color */
+    border-radius: 10px;
+}
+
+/* Scrollbar styling for Webkit browsers (Chrome, Edge, Safari) */
+.orders-table::-webkit-scrollbar {
+    width: 6px; /* Width of the scrollbar */
+    height: 6px; /* Height of the scrollbar (optional for horizontal scrolling) */
+}
+
+.orders-table::-webkit-scrollbar-thumb {
+    background-color: #d9d9d9; /* Scrollbar thumb color */
+    border-radius: 10px; /* Rounded corners */
+}
+
+.orders-table::-webkit-scrollbar-thumb:hover {
+    background-color: #333366; /* Darker color on hover */
+}
+
+.orders-table::-webkit-scrollbar-track {
+    background-color: #f5f5f5; /* Scrollbar track color */
+    border-radius: 10px;
+}
